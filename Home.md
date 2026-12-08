@@ -121,7 +121,7 @@ PageSize=9
 ### 扩展和窗口切换
 
 - 安装 gTile 管理平铺窗口。[gTile](https://extensions.gnome.org/extension/28/gtile)
-- 要让 `Alt+Tab` 逐个切换窗口，在 GNOME 键盘快捷键里将它绑定到 **切换窗口**。[Alt+Tab 配置](https://superuser.com/questions/394376/how-to-prevent-gnome-shells-alttab-from-grouping-windows-from-similar-apps)
+- 要让 `Alt+Tab` 逐个切换窗口，在 GNOME 键盘快捷键里将它绑定到 **切换窗口**。[Alt+Tab 配置](https://superuser.com/questions/394376/how-to-prevent-gnome-shells-alttab-from-grouping-windows-from-similar-apps): 1. go to settings > devices > keyboard, 2. look for the keyboard shortcut for "Switch windows" 3. set this to the shortcut Alt+Tab (this will overwrite the old shortcut)
 - 恢复 Dropbox 托盘图标时，停用 TopIcons Plus，安装 `gnome-shell-extension-appindicator`，启用 AppIndicator 扩展后重新登录。[AppIndicator 扩展](https://github.com/ubuntu/gnome-shell-extension-appindicator)
 
 ## NVIDIA 驱动和 CUDA
