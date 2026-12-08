@@ -60,6 +60,35 @@ curl -fsSL https://raw.githubusercontent.com/w3ntao/fonts/refs/heads/master/inst
 - Debian GNOME 注销后，在登录界面选中账号，从右下角齿轮选择 **GNOME on Xorg**，再登录。
 - Ubuntu GDM 可编辑 `/etc/gdm3/custom.conf`，在 `[daemon]` 下启用 `WaylandEnable=false`，然后重启。[Ubuntu 切换到 Xorg](https://askubuntu.com/questions/961304/how-do-you-switch-from-wayland-back-to-xorg-in-ubuntu-17-10)
 
+### 禁止gnome睡眠
+
+在 GNOME“设置 → 电源”中关闭“自动挂起”。这个选项适用于当前用户登录后的桌面会话。要让系统在登录界面和其他用户会话中也不进入睡眠，可屏蔽 systemd 的睡眠目标。
+
+```bash
+sudo systemctl mask --now sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+```
+
+检查时，各目标应显示 `Loaded: masked`。
+
+```bash
+systemctl status sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+```
+
+恢复睡眠功能时，解除屏蔽。
+
+```bash
+sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+```
+
+也可以为当前用户关闭 GNOME 的交流电和电池供电自动挂起策略。多用户系统需要每个用户分别设置。
+
+```bash
+gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type 'nothing'
+```
+
+屏幕仍可关闭或变暗，这不代表电脑进入睡眠。
+
 ### Fcitx5 拼音
 
 ```bash
