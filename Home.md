@@ -4,8 +4,8 @@
 
 ```bash
 sudo apt update
-sudo apt install fish vim git tig wget curl tmux autossh cmake silversearcher-ag locate \
-  build-essential mpv fonts-deva-extra python-is-python3
+sudo apt install fish vim git tig python-is-python3 wget curl tmux autossh silversearcher-ag locate \
+  cmake build-essential mpv fonts-deva-extra
 sudo apt install chromium
 ```
 
