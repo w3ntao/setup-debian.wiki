@@ -74,10 +74,35 @@ sudo systemctl mask --now sleep.target suspend.target hibernate.target hybrid-sl
 systemctl status sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
 ```
 
+还可以配置 systemd-logind 忽略空闲、合盖以及挂起/休眠按键操作。该配置在系统启动时生效，适用于登录界面和所有用户会话。它补充睡眠目标屏蔽，不能替代上面的屏蔽操作。
+
+```bash
+sudo install -d -m 0755 /etc/systemd/logind.conf.d
+sudo tee /etc/systemd/logind.conf.d/90-never-sleep.conf >/dev/null <<'EOF'
+[Login]
+IdleAction=ignore
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+HandleSuspendKey=ignore
+HandleSuspendKeyLongPress=ignore
+HandleHibernateKey=ignore
+HandleHibernateKeyLongPress=ignore
+EOF
+sudo systemctl reload systemd-logind
+```
+
 恢复睡眠功能时，解除屏蔽。
 
 ```bash
 sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+```
+
+如果创建了上面的 logind 配置，也要移除它并重新加载 logind，以恢复合盖和按键的默认行为。
+
+```bash
+sudo rm /etc/systemd/logind.conf.d/90-never-sleep.conf
+sudo systemctl reload systemd-logind
 ```
 
 也可以为当前用户关闭 GNOME 的交流电和电池供电自动挂起策略。多用户系统需要每个用户分别设置。
