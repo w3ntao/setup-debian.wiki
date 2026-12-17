@@ -57,6 +57,9 @@ curl -fsSL https://raw.githubusercontent.com/w3ntao/fonts/refs/heads/master/inst
 $ sudo apt install -y ntpsec-ntpdate
 $ sudo ntpdate pool.ntp.org
 
+### Linux / Windows dual boot time sync
+$ sudo timedatectl set-local-rtc 1 --adjust-system-clock
+
 ### 切换到 Xorg
 
 遇到原配置记录的 30 FPS 锁帧时，可以在提供 Xorg 会话的系统上切换。
