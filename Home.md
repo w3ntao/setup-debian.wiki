@@ -4,7 +4,7 @@
 
 ```bash
 sudo apt update
-sudo apt install fish vim git tig python-is-python3 wget curl tmux autossh silversearcher-ag locate \
+sudo apt install fish vim git tig python-is-python3 wget curl tmux autossh silversearcher-ag locate ntpsec-ntpdate \
   cmake build-essential mpv fonts-deva-extra
 sudo apt install chromium
 ```
@@ -52,6 +52,10 @@ curl -fsSL https://raw.githubusercontent.com/w3ntao/fonts/refs/heads/master/inst
 - JetBrains IDE 可用 Monokai Pro 的 Classic 或 Filter Spectrum 主题，以及 Rainbow Brackets 插件。[Monokai Pro](https://plugins.jetbrains.com/plugin/13643-monokai-pro-theme)
 
 ## GNOME 桌面
+
+### sync time
+$ sudo apt install -y ntpsec-ntpdate
+$ sudo ntpdate pool.ntp.org
 
 ### 切换到 Xorg
 
